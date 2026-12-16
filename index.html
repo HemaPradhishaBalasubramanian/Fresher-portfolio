@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hema Pradhisha B. — AI, Cloud &amp; Innovation Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            scribble: ['Caveat', 'cursive'],
+            brush: ['"Reenie Beanie"', 'Caveat', 'cursive'],
+          },
+          colors: {
+            surface: '#FAFAFA',
+            heroBg: '#F5F5F7',
+            card: '#FFFFFF',
+            ink: '#111111',
+            darkCard: '#0F0F11',
+            muted: '#666666',
+          },
+          boxShadow: {
+            soft: '0 4px 24px -4px rgba(0, 0, 0, 0.04)',
+            pill: '0 2px 12px rgba(0, 0, 0, 0.04)',
+            cardHover: '0 14px 34px -8px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAFAFA;
+      color: #111111;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .pill-transition {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card-lift {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+    }
+
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.08);
+      border-color: #D1D5DB;
+    }
+
+    @keyframes roleFade {
+      0% {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .role-animate {
+      animation: roleFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .pupil {
+      transition: transform 0.08s ease-out;
+    }
+
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .scribble-monogram {
+      font-family: 'Reenie Beanie', 'Caveat', cursive;
+      transform: rotate(-6deg) skewX(-6deg);
+      letter-spacing: -0.02em;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAFAFA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A1A1AA;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#111111] selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-[#111111] text-white px-5 py-3 rounded-full shadow-lg flex items-center gap-2.5 text-sm font-medium border border-neutral-800">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- 1. TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 pt-4 pb-3 px-4 sm:px-6 lg:px-8 bg-[#FAFAFA]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+
+      <!-- Left Signature Logo -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:scale-105 transition-transform relative shadow-sm overflow-visible">
+          <span class="scribble-monogram text-2xl font-bold leading-none">HP</span>
+          <svg class="w-7 h-2.5 text-white/85 absolute bottom-1 pointer-events-none" viewBox="0 0 40 10" fill="none" aria-hidden="true">
+            <path d="M4 6C11 3 18 8 25 4C30 1.5 34 6 37 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-sky-400 to-emerald-400 absolute -top-0.5 -right-0.5 ring-2 ring-[#FAFAFA]"></span>
+        </span>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-[#111111]">
+          Hema<span class="text-neutral-400">.</span>
+        </span>
+      </a>
+
+      <!-- Center Rounded Pill Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center bg-white border border-neutral-200/90 rounded-full px-2 py-1.5 shadow-pill gap-1">
+        <a href="#experience" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 pill-transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Experience
+        </a>
+        <a href="#projects" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 pill-transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          Projects
+        </a>
+        <a href="#beyond-work" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 pill-transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          Beyond Work
+        </a>
+        <a href="#vision" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 pill-transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          Vision
+        </a>
+        <a href="#skills" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 pill-transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          Resources
+        </a>
+      </nav>
+
+      <!-- Right Dark Circular Quick-Jump Button + Pill Resume Button -->
+      <div class="flex items-center gap-2">
+        <button onclick="openQuickJumpModal()" aria-label="Quick search and jump" title="Quick Jump" class="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center hover:bg-neutral-800 pill-transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button onclick="openResumeModal()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-white border border-neutral-200 text-sm font-semibold text-[#111111] hover:bg-neutral-100 pill-transition shadow-pill">
+          <svg class="w-4 h-4 text-neutral-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Resume</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Pill Navigation Bar -->
+    <div class="md:hidden mt-3 flex justify-center">
+      <nav aria-label="Mobile Navigation" class="flex items-center bg-white border border-neutral-200 rounded-full px-1.5 py-1 shadow-pill gap-0.5 overflow-x-auto max-w-full">
+        <a href="#experience" class="px-3 py-1 rounded-full text-xs font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 whitespace-nowrap">Experience</a>
+        <a href="#projects" class="px-3 py-1 rounded-full text-xs font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 whitespace-nowrap">Projects</a>
+        <a href="#beyond-work" class="px-3 py-1 rounded-full text-xs font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 whitespace-nowrap">Beyond Work</a>
+        <a href="#vision" class="px-3 py-1 rounded-full text-xs font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 whitespace-nowrap">Vision</a>
+        <a href="#skills" class="px-3 py-1 rounded-full text-xs font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 whitespace-nowrap">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 sm:space-y-28 pb-16">
+
+    <!-- 2. HERO CARD -->
+    <section id="hero" class="pt-4 sm:pt-8">
+      <div class="bg-[#F5F5F7] border border-neutral-200/80 rounded-[2rem] sm:rounded-[2.75rem] pt-12 sm:pt-16 px-6 sm:px-12 shadow-soft overflow-hidden flex flex-col items-center text-center relative">
+
+        <!-- Small Badge -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white border border-neutral-200/90 text-xs sm:text-sm font-medium text-neutral-700 shadow-pill mb-6">
+          <span>Vanakkam 👋</span>
+          <span class="text-neutral-300">•</span>
+          <span class="font-semibold text-[#111111]">2027 CSE Graduate</span>
+          <span class="text-neutral-300 hidden sm:inline">•</span>
+          <span class="text-neutral-600 hidden sm:inline">Thoothukudi, Tamil Nadu</span>
+        </div>
+
+        <!-- Oversized Bold Black Display Heading -->
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-[#111111] leading-[1.06] max-w-4xl">
+          I'm Hema Pradhisha
+        </h1>
+
+        <!-- Interactive Role Switcher Pill -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+          <button onclick="cycleRole(-1)" aria-label="Previous role" class="w-10 h-10 rounded-full bg-white hover:bg-neutral-100 border border-neutral-200/90 shadow-pill flex items-center justify-center text-neutral-700 pill-transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <button onclick="cycleRole(1)" title="Click to switch role" class="px-5 py-2.5 rounded-full bg-white border border-neutral-200 shadow-pill flex items-center gap-2.5 hover:border-neutral-300 pill-transition cursor-pointer">
+            <span id="role-icon" class="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center text-xs">
+              ☁️
+            </span>
+            <span id="role-text" class="text-sm sm:text-base font-semibold text-[#111111] role-animate">
+              AI &amp; Cloud Enthusiast
+            </span>
+            <span class="text-[11px] font-medium text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-full">
+              Switch
+            </span>
+          </button>
+
+          <button onclick="cycleRole(1)" aria-label="Next role" class="w-10 h-10 rounded-full bg-white hover:bg-neutral-100 border border-neutral-200/90 shadow-pill flex items-center justify-center text-neutral-700 pill-transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Subtitle -->
+        <p class="mt-5 text-sm sm:text-lg text-neutral-600 max-w-2xl leading-relaxed font-normal">
+          Building intelligent solutions. Exploring the future. Turning ideas into reality.
+        </p>
+
+        <!-- Primary Pill CTA + Secondary Location Openness Badge -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="openContactModal()" class="px-7 py-3.5 rounded-full bg-[#111111] text-white text-sm sm:text-base font-semibold hover:bg-neutral-800 pill-transition shadow-sm flex items-center gap-2.5">
+            <span>Let's Connect</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </button>
+
+          <span class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-neutral-200/90 text-xs sm:text-sm font-medium text-neutral-700 shadow-pill">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Open to All Locations (Remote &amp; Hybrid)
+          </span>
+        </div>
+
+        <!-- Signature Playful Giant Cartoon Cursor-Tracking Eyes Peeking Up -->
+        <div class="mt-12 sm:mt-14 flex items-end justify-center gap-4 sm:gap-6 select-none" aria-hidden="true">
+          <div class="eye-socket w-24 h-16 sm:w-32 sm:h-20 bg-white border-t-[3px] border-x-[3px] border-[#111111] rounded-t-full relative overflow-hidden flex items-center justify-center shadow-inner">
+            <div class="pupil w-10 h-10 sm:w-12 sm:h-12 bg-[#111111] rounded-full relative flex items-center justify-center">
+              <div class="w-3 h-3 bg-white rounded-full absolute top-2 left-2.5"></div>
+            </div>
+          </div>
+          <div class="eye-socket w-24 h-16 sm:w-32 sm:h-20 bg-white border-t-[3px] border-x-[3px] border-[#111111] rounded-t-full relative overflow-hidden flex items-center justify-center shadow-inner">
+            <div class="pupil w-10 h-10 sm:w-12 sm:h-12 bg-[#111111] rounded-full relative flex items-center justify-center">
+              <div class="w-3 h-3 bg-white rounded-full absolute top-2 left-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. CAREER EXPERIENCE SECTION (ALL 12 ROLES) -->
+    <section id="experience" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
+          Career Experience
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-neutral-500">
+          Where I've worked and what I've built.
+        </p>
+
+        <!-- Interactive Pill Filter Tabs -->
+        <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 bg-white p-1.5 rounded-full border border-neutral-200/90 shadow-pill" role="tablist" aria-label="Experience Filters">
+          <button onclick="filterExperience('all')" data-filter="all" class="exp-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#111111] text-white pill-transition">
+            All (12)
+          </button>
+          <button onclick="filterExperience('ai-dev')" data-filter="ai-dev" class="exp-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 pill-transition">
+            AI &amp; Development
+          </button>
+          <button onclick="filterExperience('cloud-sec')" data-filter="cloud-sec" class="exp-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 pill-transition">
+            Cloud &amp; Security
+          </button>
+          <button onclick="filterExperience('leadership')" data-filter="leadership" class="exp-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 pill-transition">
+            Leadership &amp; Ops
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Clean White Card Grid -->
+      <div id="experience-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- 1. DSCYBER -->
+        <article data-category="ai-dev" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-[#111111] text-white flex items-center justify-center font-bold text-xs shrink-0">DS</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">DSCYBER</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">AI/ML Intern</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-semibold whitespace-nowrap">Dec 2026 – Present</span>
+            </div>
+            <div class="mt-3 flex items-center gap-3 text-xs text-neutral-500">
+              <span class="inline-flex items-center gap-1">📍 Remote</span>
+              <span>•</span>
+              <span>AI &amp; Machine Learning</span>
+            </div>
+            <p class="mt-3.5 text-sm text-neutral-600 leading-relaxed">
+              Working in an AI/ML-oriented internship environment, exploring technical concepts and practical applications.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">AI/ML</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Applied Research</span>
+          </div>
+        </article>
+
+        <!-- 2. NexGenAds Technologies Pvt. Ltd. -->
+        <article data-category="ai-dev" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">NG</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">NexGenAds Technologies Pvt. Ltd.</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Frontend Developer Intern</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Nov – Dec 2026</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Worked on frontend development activities and application interface implementation.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Frontend UI</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Web Engineering</span>
+          </div>
+        </article>
+
+        <!-- 3. KM UniTech — COO -->
+        <article data-category="leadership" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-[#111111] text-white flex items-center justify-center font-bold text-xs shrink-0">KM</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">KM UniTech</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Chief Operating Officer (COO)</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Jun – Nov 2026</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Contributed to business operations, coordination, leadership, and organizational activities.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Leadership</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Operations</span>
+          </div>
+        </article>
+
+        <!-- 4. KM UniTech — Business Development Officer -->
+        <article data-category="leadership" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">KM</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">KM UniTech</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Business Development Officer</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Oct 2025 – Sep 2026</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Worked on business development activities, communication, follow-ups, task coordination, and operational support.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Client Relations</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Coordination</span>
+          </div>
+        </article>
+
+        <!-- 5. KM UniTech / Hyper Hub — Cloud Technical Content Writing Intern -->
+        <article data-category="cloud-sec" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">HH</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">KM UniTech / Hyper Hub</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Cloud Technical Content Writing Intern</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Aug – Dec 2025</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Created technical content related to cloud computing, infrastructure, deployment, AWS, virtualization, networking, and security.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">AWS &amp; Cloud Docs</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Networking &amp; Security</span>
+          </div>
+        </article>
+
+        <!-- 6. KM UniTech — Marketing Intern -->
+        <article data-category="leadership" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">KM</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">KM UniTech</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Marketing Intern</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Sep – Oct 2025</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Supported marketing-related activities and organizational initiatives.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Outreach</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Growth Initiatives</span>
+          </div>
+        </article>
+
+        <!-- 7. DAKH EDU SOLUTIONS -->
+        <article data-category="leadership" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">DE</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">DAKH EDU SOLUTIONS</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Design Team Lead &amp; Campus Ambassador</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Jul – Aug 2025</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Contributed to design activities, campus engagement, and team coordination.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Design Lead</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Campus Engagement</span>
+          </div>
+        </article>
+
+        <!-- 8. StaxTech -->
+        <article data-category="ai-dev" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">ST</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">StaxTech</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">App Developer Intern</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Jun – Jul 2025</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Participated in application development activities and technical learning.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">App Development</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Software Engineering</span>
+          </div>
+        </article>
+
+        <!-- 9. Postulate Info Tech -->
+        <article data-category="cloud-sec" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">PI</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Postulate Info Tech</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Cloud Computing Intern</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">May – Jun 2025</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Explored cloud computing fundamentals, IAM, storage, hosting, resource management, Docker, and cloud service models.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">IAM &amp; Cloud Hosting</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Docker</span>
+          </div>
+        </article>
+
+        <!-- 10. Heal Bharat -->
+        <article data-category="ai-dev" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">HB</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Heal Bharat</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Web Development Intern</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Apr – May 2025</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Worked on web development, frontend implementation, UI improvements, and debugging.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Web Development</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">UI &amp; Debugging</span>
+          </div>
+        </article>
+
+        <!-- 11. Codec Technology -->
+        <article data-category="leadership" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">CT</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Codec Technology</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Design Intern</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Dec 2024 – Jan 2025</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Participated in design-related tasks and creative development activities.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">UI/Visual Design</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Creative Workflows</span>
+          </div>
+        </article>
+
+        <!-- 12. TechnoHacks EduTech -->
+        <article data-category="ai-dev" class="exp-card bg-white border border-neutral-200/90 rounded-[1.75rem] p-7 shadow-soft card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center font-bold text-xs shrink-0">TH</div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">TechnoHacks EduTech</span>
+                  <h3 class="text-lg font-bold text-[#111111] leading-snug">Python Intern</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium whitespace-nowrap">Jul – Aug 2024</span>
+            </div>
+            <p class="mt-4 text-sm text-neutral-600 leading-relaxed">
+              Explored Python programming and practical programming concepts.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Python</span>
+            <span class="px-3 py-1 rounded-full bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600">Core Programming</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. ACADEMIC JOURNEY & CERTIFICATIONS -->
+    <section id="education" class="scroll-mt-24 space-y-14">
+      <div>
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
+            Academic Journey
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-neutral-500">
+            The foundation behind how I learn, build, and solve real-world problems.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- College Card -->
+          <div class="bg-white border border-neutral-200/90 rounded-[2rem] p-7 sm:p-8 shadow-soft card-lift flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-[#111111] text-white flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+              </div>
+              <div>
+                <span class="inline-block px-3 py-0.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold mb-2">2023 – 2027</span>
+                <h3 class="text-lg sm:text-xl font-bold text-[#111111]">B.E. Computer Science and Engineering</h3>
+                <p class="mt-1 text-sm text-neutral-600 font-medium">Vel Tech High Tech Engineering College</p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between">
+              <span class="text-xs font-medium text-neutral-500">Undergraduate Degree</span>
+              <span class="px-3.5 py-1 rounded-full bg-[#111111] text-white text-xs font-bold">CGPA: 8.0 / 10.0</span>
+            </div>
+          </div>
+
+          <!-- School Card -->
+          <div class="bg-white border border-neutral-200/90 rounded-[2rem] p-7 sm:p-8 shadow-soft card-lift flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-neutral-100 border border-neutral-200 text-[#111111] flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </div>
+              <div>
+                <span class="inline-block px-3 py-0.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold mb-2">2022 – 2023</span>
+                <h3 class="text-lg sm:text-xl font-bold text-[#111111]">Higher Secondary Certificate — Class XII</h3>
+                <p class="mt-1 text-sm text-neutral-600 font-medium">Geetha Matric Higher Secondary School</p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between">
+              <span class="text-xs font-medium text-neutral-500">Senior Secondary</span>
+              <span class="px-3.5 py-1 rounded-full bg-neutral-100 text-[#111111] text-xs font-bold">Percentage: 86.6%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications Crisp Grid (All 7) -->
+      <div class="bg-white border border-neutral-200/90 rounded-[2rem] p-7 sm:p-10 shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-[#111111]">Verified Certifications</h3>
+            <p class="text-xs sm:text-sm text-neutral-500 mt-0.5">Cloud, AI, database, and industry simulation credentials.</p>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold self-start sm:self-auto">
+            7 Credentials
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0">AWS</span>
+            <span class="text-sm font-semibold text-[#111111]">AWS Cloud Practitioner Essentials</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0">IAM</span>
+            <span class="text-sm font-semibold text-[#111111]">AWS IAM</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-100 text-sky-800 font-bold text-xs flex items-center justify-center shrink-0">IBM</span>
+            <span class="text-sm font-semibold text-[#111111]">IBM Cloud Essentials</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 font-bold text-xs flex items-center justify-center shrink-0">SQL</span>
+            <span class="text-sm font-semibold text-[#111111]">SQL for Databases — IBM / Coursera</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">DL</span>
+            <span class="text-sm font-semibold text-[#111111]">Deloitte Australia Technology Job Simulation — Forage</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-800 font-bold text-xs flex items-center justify-center shrink-0">HP</span>
+            <span class="text-sm font-semibold text-[#111111]">AI for Beginners — HP LIFE</span>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3 p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-neutral-900 text-white font-bold text-xs flex items-center justify-center shrink-0">★</span>
+            <span class="text-sm font-semibold text-[#111111]">Certificate of Excellence — Weekly Case Challenge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TOOLS & CAPABILITIES + AI TOOLS HUB -->
+    <section id="skills" class="scroll-mt-24">
+      <div class="bg-white border border-neutral-200/90 rounded-[2rem] sm:rounded-[2.75rem] p-8 sm:p-14 shadow-soft">
+
+        <!-- Radial / Pill-Clustered Header inspired by Reference 00:11 -->
+        <div class="flex flex-col items-center text-center">
+          <!-- Top Cluster: AI & Machine Learning -->
+          <div class="flex flex-col items-center mb-6">
+            <span class="px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-900 text-xs font-semibold shadow-pill">
+              ✦ AI &amp; Machine Learning
+            </span>
+            <div class="mt-2.5 flex items-center gap-2">
+              <span title="LangChain" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs font-bold flex items-center justify-center">🦜</span>
+              <span title="TensorFlow" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs font-bold flex items-center justify-center">TF</span>
+              <span title="Ollama & LLMs" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs font-bold flex items-center justify-center">🦙</span>
+              <span title="FAISS & RAG" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs font-bold flex items-center justify-center">RAG</span>
+              <span title="Scikit-learn" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs font-bold flex items-center justify-center">SK</span>
+            </div>
+          </div>
+
+          <!-- Middle Row: Left Cluster + Center Title + Right Cluster -->
+          <div class="w-full grid grid-cols-1 lg:grid-cols-3 items-center gap-6 my-2">
+            <!-- Left Cluster: Cloud & DevOps -->
+            <div class="flex flex-col items-center">
+              <span class="px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200/80 text-purple-900 text-xs font-semibold shadow-pill">
+                ☁️ Cloud &amp; DevOps
+              </span>
+              <div class="mt-2.5 flex items-center gap-2">
+                <span title="AWS" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-[11px] font-bold flex items-center justify-center">AWS</span>
+                <span title="Docker" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs flex items-center justify-center">🐳</span>
+                <span title="Linux Ubuntu" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs flex items-center justify-center">🐧</span>
+                <span title="GitHub Actions" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-[11px] font-bold flex items-center justify-center">CI</span>
+              </div>
+            </div>
+
+            <!-- Center Title -->
+            <div class="px-2">
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
+                Tools &amp; Capabilities
+              </h2>
+              <p class="mt-2.5 text-sm text-neutral-500 max-w-sm mx-auto">
+                A mix of AI frameworks, cloud services, and AI-assisted workflows I use to research, build, and deploy faster.
+              </p>
+            </div>
+
+            <!-- Right Cluster: AI Tools & Workflow -->
+            <div class="flex flex-col items-center">
+              <span class="px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 text-xs font-semibold shadow-pill">
+                🤖 AI Tools &amp; Workflow
+              </span>
+              <div class="mt-2.5 flex items-center gap-2">
+                <span title="Claude AI" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-[11px] font-bold flex items-center justify-center">Cl</span>
+                <span title="Google Gemini Pro" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs flex items-center justify-center">✦</span>
+                <span title="Cursor AI" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-[11px] font-bold flex items-center justify-center">Cu</span>
+                <span title="Grok & Z.ai" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-[11px] font-bold flex items-center justify-center">Z</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Cluster: Programming, Web & Cybersecurity -->
+          <div class="flex flex-col items-center mt-6">
+            <div class="mb-2.5 flex items-center gap-2">
+              <span title="Python" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs flex items-center justify-center">🐍</span>
+              <span title="FastAPI" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-[11px] font-bold flex items-center justify-center">API</span>
+              <span title="React" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs flex items-center justify-center">⚛️</span>
+              <span title="Wireshark & Nmap" class="w-8 h-8 rounded-full bg-[#FAFAFA] border border-neutral-200 text-xs flex items-center justify-center">🛡️</span>
+            </div>
+            <span class="px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-900 text-xs font-semibold shadow-pill">
+              ⚡ Programming, Web &amp; Cybersecurity
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Category Inspector Tabs -->
+        <div class="mt-10 pt-8 border-t border-neutral-100">
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-6" role="tablist" aria-label="Skill Domains">
+            <button onclick="filterSkills('all')" data-skill-tab="all" class="skill-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-[#111111] text-white pill-transition">All Domains</button>
+            <button onclick="filterSkills('ai')" data-skill-tab="ai" class="skill-tab px-4 py-1.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600 hover:text-[#111111] pill-transition">AI &amp; Machine Learning</button>
+            <button onclick="filterSkills('cloud')" data-skill-tab="cloud" class="skill-tab px-4 py-1.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600 hover:text-[#111111] pill-transition">Cloud &amp; DevOps</button>
+            <button onclick="filterSkills('dev')" data-skill-tab="dev" class="skill-tab px-4 py-1.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600 hover:text-[#111111] pill-transition">Programming &amp; Web</button>
+            <button onclick="filterSkills('sec')" data-skill-tab="sec" class="skill-tab px-4 py-1.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600 hover:text-[#111111] pill-transition">Cybersecurity &amp; Networking</button>
+            <button onclick="filterSkills('aitools')" data-skill-tab="aitools" class="skill-tab px-4 py-1.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600 hover:text-[#111111] pill-transition">AI Tools &amp; Professional</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Domain 1: AI & Machine Learning -->
+            <div data-skill-group="ai" class="skill-card bg-[#FAFAFA] border border-neutral-200/80 rounded-[1.5rem] p-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3">Artificial Intelligence &amp; ML</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Artificial Intelligence</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Machine Learning</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Generative AI</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">LLMs</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">RAG</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">AI Agents</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Prompt Engineering</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">LangChain</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">FAISS</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Sentence Transformers</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Ollama</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Embeddings &amp; Semantic Search</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">TensorFlow</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Scikit-learn</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">OpenCV</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">MediaPipe</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Pandas</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">NumPy</span>
+              </div>
+            </div>
+
+            <!-- Domain 2: Cloud & DevOps -->
+            <div data-skill-group="cloud" class="skill-card bg-[#FAFAFA] border border-neutral-200/80 rounded-[1.5rem] p-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3">Cloud &amp; DevOps</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">AWS Cloud Computing</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Amazon EC2</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Amazon S3</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">AWS IAM</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Amazon VPC</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">AWS Lambda</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Amazon CloudWatch</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Amazon SNS</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Docker</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Linux / Ubuntu</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Git &amp; GitHub</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">CI/CD Fundamentals</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">GitHub Actions</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Cloud Deployment</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Monitoring &amp; Logging</span>
+              </div>
+            </div>
+
+            <!-- Domain 3: Programming & Web -->
+            <div data-skill-group="dev" class="skill-card bg-[#FAFAFA] border border-neutral-200/80 rounded-[1.5rem] p-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3">Programming &amp; Tools</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Python</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">SQL</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">HTML</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">CSS</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">JavaScript</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">FastAPI</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">React</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">REST API Development</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">VS Code</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Postman</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Jupyter Notebook</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Google Colab</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Figma</span>
+              </div>
+            </div>
+
+            <!-- Domain 4: Cybersecurity & Networking -->
+            <div data-skill-group="sec" class="skill-card bg-[#FAFAFA] border border-neutral-200/80 rounded-[1.5rem] p-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3">Cybersecurity &amp; Networking</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Cybersecurity Fundamentals</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Network Troubleshooting</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">TCP/IP</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">DNS</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">HTTP / HTTPS</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Wireshark</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Nmap</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Network Traffic Analysis</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Anomaly Detection</span>
+              </div>
+            </div>
+
+            <!-- Domain 5: AI Tools Hub -->
+            <div data-skill-group="aitools" class="skill-card bg-[#FAFAFA] border border-neutral-200/80 rounded-[1.5rem] p-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3">AI Tools I Build With</h3>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-xs font-medium">Claude AI</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-xs font-medium">Google Gemini Pro</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-xs font-medium">Grok AI</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-xs font-medium">Z.ai</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-xs font-medium">Antigravity</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-xs font-medium">Notion AI</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-xs font-medium">Cursor AI</span>
+              </div>
+              <p class="text-xs text-neutral-500 leading-relaxed">
+                “AI gives me new ways to explore, but my curiosity, creativity, and confidence drive what I build.”
+              </p>
+            </div>
+
+            <!-- Domain 6: Professional Skills -->
+            <div data-skill-group="aitools" class="skill-card bg-[#FAFAFA] border border-neutral-200/80 rounded-[1.5rem] p-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3">Professional &amp; Leadership</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Communication</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Leadership</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Team Collaboration</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Technical Documentation</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Research &amp; Analysis</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Event Coordination</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Problem Solving</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-neutral-800">Presentation Skills</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. FEATURED PROJECTS & CASE STUDIES -->
+    <section id="projects" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
+          Recent Projects
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-neutral-500">
+          A collection of ideas shaped into intelligent, cloud-native, and research-driven applications.
+        </p>
+      </div>
+
+      <!-- Symmetrical Grid with Equal-Height Cards & Baseline-Aligned Footers -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- Project 01 — Network Troubleshooting Assistant Using LLM -->
+        <div onclick="openProjectModal(0)" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openProjectModal(0)" class="group bg-white border border-neutral-200/90 rounded-[2rem] p-7 shadow-soft card-lift cursor-pointer flex flex-col h-full">
+          <div class="flex items-start justify-between gap-2.5 min-h-[3.25rem]">
+            <span class="px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-[11px] font-semibold leading-tight">
+              AI • Generative AI • RAG • Networking
+            </span>
+            <span class="w-9 h-9 rounded-full bg-neutral-100 group-hover:bg-[#111111] group-hover:text-white flex items-center justify-center text-neutral-600 pill-transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </span>
+          </div>
+
+          <div class="mt-4 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Project 01</span>
+            <h3 class="mt-1 text-lg sm:text-xl font-bold text-[#111111] group-hover:text-neutral-700 transition-colors leading-snug min-h-[3.5rem]">
+              Network Troubleshooting Assistant Using LLM
+            </h3>
+            <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed flex-1">
+              An AI-powered network troubleshooting assistant that helps users understand network issues and explore troubleshooting solutions using a knowledge base and a local LLM.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-neutral-100 space-y-4">
+            <div class="flex flex-wrap gap-1.5 min-h-[3.5rem] content-start">
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Python</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">FastAPI</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">React</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">LangChain</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">FAISS</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Ollama</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Sentence Transformers</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Docker</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-neutral-100/80 text-xs font-semibold text-[#111111]">
+              <a href="https://github.com/HemaPradhishaBalasubramanian/Network-Troubleshooting-Assistant-Using-LLM-" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 hover:underline">
+                <span>GitHub: Network Troubleshooting Assistant</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 02 — Forensic Data Analytics for Anomaly Detection in Evolving Networks Using Wireshark -->
+        <div onclick="openProjectModal(1)" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openProjectModal(1)" class="group bg-white border border-neutral-200/90 rounded-[2rem] p-7 shadow-soft card-lift cursor-pointer flex flex-col h-full">
+          <div class="flex items-start justify-between gap-2.5 min-h-[3.25rem]">
+            <span class="px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-800 text-[11px] font-semibold leading-tight">
+              Cybersecurity • Machine Learning • Network Forensics
+            </span>
+            <span class="w-9 h-9 rounded-full bg-neutral-100 group-hover:bg-[#111111] group-hover:text-white flex items-center justify-center text-neutral-600 pill-transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </span>
+          </div>
+
+          <div class="mt-4 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Project 02</span>
+            <h3 class="mt-1 text-lg sm:text-xl font-bold text-[#111111] group-hover:text-neutral-700 transition-colors leading-snug min-h-[3.5rem]">
+              Forensic Data Analytics for Anomaly Detection in Evolving Networks Using Wireshark
+            </h3>
+            <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed flex-1">
+              A machine learning-based network anomaly detection project using network traffic analysis and autoencoder techniques to identify suspicious patterns in evolving network environments.
+            </p>
+            <p class="mt-2 text-xs font-semibold text-neutral-700">
+              Research Publication: Forensic Data Analytics for Anomaly Detection
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-neutral-100 space-y-4">
+            <div class="flex flex-wrap gap-1.5 min-h-[3.5rem] content-start">
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Python</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">TensorFlow</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Scikit-learn</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Wireshark</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Nmap</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">CICIDS2017</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Autoencoder</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Docker</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-neutral-100/80 text-xs font-semibold text-[#111111]">
+              <a href="https://github.com/HemaPradhishaBalasubramanian/Forensic-Data-Analytics-for-Anomaly-Detection-in-Evolving-Networks-Using-Wireshark" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 hover:underline">
+                <span>GitHub: Forensic Data Analytics</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 03 — AWS CloudBox -->
+        <div onclick="openProjectModal(2)" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openProjectModal(2)" class="group bg-white border border-neutral-200/90 rounded-[2rem] p-7 shadow-soft card-lift cursor-pointer flex flex-col h-full">
+          <div class="flex items-start justify-between gap-2.5 min-h-[3.25rem]">
+            <span class="px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-800 text-[11px] font-semibold leading-tight">
+              Cloud Computing • AWS • Monitoring
+            </span>
+            <span class="w-9 h-9 rounded-full bg-neutral-100 group-hover:bg-[#111111] group-hover:text-white flex items-center justify-center text-neutral-600 pill-transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </span>
+          </div>
+
+          <div class="mt-4 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Project 03</span>
+            <h3 class="mt-1 text-lg sm:text-xl font-bold text-[#111111] group-hover:text-neutral-700 transition-colors leading-snug min-h-[3.5rem]">
+              AWS CloudBox
+            </h3>
+            <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed flex-1">
+              A cloud-based file management application using AWS S3 for storage, CloudWatch for monitoring, and SNS for alerts.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-neutral-100 space-y-4">
+            <div class="flex flex-wrap gap-1.5 min-h-[3.5rem] content-start">
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">AWS S3</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">AWS CloudWatch</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">AWS SNS</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">React</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">FastAPI</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Python</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-neutral-100/80 text-xs font-semibold text-[#111111]">
+              <a href="https://github.com/HemaPradhishaBalasubramanian/Cloud_portfolio" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 hover:underline">
+                <span>GitHub: AWS CloudBox</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 04 — AWS EC2 Cloud Portfolio Deployment -->
+        <div onclick="openProjectModal(3)" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openProjectModal(3)" class="group bg-white border border-neutral-200/90 rounded-[2rem] p-7 shadow-soft card-lift cursor-pointer flex flex-col h-full">
+          <div class="flex items-start justify-between gap-2.5 min-h-[3.25rem]">
+            <span class="px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-800 text-[11px] font-semibold leading-tight">
+              Cloud Computing • DevOps • Docker
+            </span>
+            <span class="w-9 h-9 rounded-full bg-neutral-100 group-hover:bg-[#111111] group-hover:text-white flex items-center justify-center text-neutral-600 pill-transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </span>
+          </div>
+
+          <div class="mt-4 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Project 04</span>
+            <h3 class="mt-1 text-lg sm:text-xl font-bold text-[#111111] group-hover:text-neutral-700 transition-colors leading-snug min-h-[3.5rem]">
+              AWS EC2 Cloud Portfolio Deployment
+            </h3>
+            <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed flex-1">
+              Deployed my React/Vite portfolio on an Ubuntu-based AWS EC2 instance. Containerized the application using Docker and configured Nginx to serve the production application.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-neutral-100 space-y-4">
+            <div class="flex flex-wrap gap-1.5 min-h-[3.5rem] content-start">
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">AWS EC2</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Ubuntu</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Docker</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Nginx</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">React.js</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Vite</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Git</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">GitHub</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">SSH</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-neutral-100/80 text-xs font-semibold text-[#111111]">
+              <a href="https://www.linkedin.com/in/hemapradhisha/details/projects/edit/forms/1362784429/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 hover:underline">
+                <span>LinkedIn Project: AWS EC2 Cloud Portfolio Deployment</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 05 — Eye Blink Controlled Video Player -->
+        <div onclick="openProjectModal(4)" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openProjectModal(4)" class="group bg-white border border-neutral-200/90 rounded-[2rem] p-7 shadow-soft card-lift cursor-pointer flex flex-col h-full">
+          <div class="flex items-start justify-between gap-2.5 min-h-[3.25rem]">
+            <span class="px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-800 text-[11px] font-semibold leading-tight">
+              Artificial Intelligence • Computer Vision • Accessibility
+            </span>
+            <span class="w-9 h-9 rounded-full bg-neutral-100 group-hover:bg-[#111111] group-hover:text-white flex items-center justify-center text-neutral-600 pill-transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </span>
+          </div>
+
+          <div class="mt-4 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Project 05</span>
+            <h3 class="mt-1 text-lg sm:text-xl font-bold text-[#111111] group-hover:text-neutral-700 transition-colors leading-snug min-h-[3.5rem]">
+              Eye Blink Controlled Video Player
+            </h3>
+            <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed flex-1">
+              Developed a real-time, hands-free video player using eye-blink detection and facial landmark tracking. Supports play, pause, and skip controls, designed for users with and without glasses.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-neutral-100 space-y-4">
+            <div class="flex flex-wrap gap-1.5 min-h-[3.5rem] content-start">
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Python</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">OpenCV</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">MediaPipe</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-neutral-100/80 text-xs font-semibold text-[#111111]">
+              <a href="https://github.com/HemaPradhishaBalasubramanian/Eyecontroller" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 hover:underline">
+                <span>GitHub: Eyecontroller</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 06 — CLAUSAURUS: RAG-Based Legal Chatbot -->
+        <div onclick="openProjectModal(5)" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openProjectModal(5)" class="group bg-white border border-neutral-200/90 rounded-[2rem] p-7 shadow-soft card-lift cursor-pointer flex flex-col h-full">
+          <div class="flex items-start justify-between gap-2.5 min-h-[3.25rem]">
+            <span class="px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-800 text-[11px] font-semibold leading-tight">
+              Generative AI • Legal Technology • RAG
+            </span>
+            <span class="w-9 h-9 rounded-full bg-neutral-100 group-hover:bg-[#111111] group-hover:text-white flex items-center justify-center text-neutral-600 pill-transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </span>
+          </div>
+
+          <div class="mt-4 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Project 06</span>
+            <h3 class="mt-1 text-lg sm:text-xl font-bold text-[#111111] group-hover:text-neutral-700 transition-colors leading-snug min-h-[3.5rem]">
+              CLAUSAURUS: RAG-Based Legal Chatbot
+            </h3>
+            <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed flex-1">
+              An AI-based legal information chatbot concept designed to explore how Retrieval-Augmented Generation can be used to retrieve and explain legal information from a knowledge base.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-neutral-100 space-y-4">
+            <div class="flex flex-wrap gap-1.5 min-h-[3.5rem] content-start">
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Generative AI</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">RAG</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Semantic Search</span>
+              <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium">Knowledge Base</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-neutral-100/80 text-xs font-semibold text-neutral-500">
+              <span>Exploration • Legal Tech &amp; RAG</span>
+              <span>Inspect ↗</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. HOW I WORK (3 DARK PHOTO-STYLE FEATURE CARDS + 7-STEP WORKFLOW) -->
+    <section id="process" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
+          How I Work
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-neutral-500">
+          A simple process from understanding the problem to AI-assisted execution.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="bg-[#111111] text-white rounded-[2rem] p-8 sm:p-9 flex flex-col justify-between min-h-[290px] relative overflow-hidden group">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_60%)] pointer-events-none"></div>
+          <div class="w-12 h-12 rounded-full bg-white text-[#111111] flex items-center justify-center mb-8 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
+              Think Beyond the Brief
+            </h3>
+            <p class="mt-3 text-sm text-neutral-400 leading-relaxed">
+              Understand the real problem, explore possibilities across AI, Cloud &amp; Cybersecurity, and identify what meaningful solution needs to be built.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-[#111111] text-white rounded-[2rem] p-8 sm:p-9 flex flex-col justify-between min-h-[290px] relative overflow-hidden group">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_60%)] pointer-events-none"></div>
+          <div class="w-12 h-12 rounded-full bg-white text-[#111111] flex items-center justify-center mb-8 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
+              Make Ideas Clear
+            </h3>
+            <p class="mt-3 text-sm text-neutral-400 leading-relaxed">
+              Combine structured research, RAG &amp; LLM prototyping, and clean technical documentation so complex systems become intuitive and actionable.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-[#111111] text-white rounded-[2rem] p-8 sm:p-9 flex flex-col justify-between min-h-[290px] relative overflow-hidden group">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_60%)] pointer-events-none"></div>
+          <div class="w-12 h-12 rounded-full bg-white text-[#111111] flex items-center justify-center mb-8 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
+              Build &amp; Improve
+            </h3>
+            <p class="mt-3 text-sm text-neutral-400 leading-relaxed">
+              Pair AI-assisted development (Claude, Gemini, Cursor) with rigorous testing, cloud deployment, and continuous iteration until everything works reliably.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 7-Step Workflow & Working Style Card -->
+      <div class="mt-8 bg-white border border-neutral-200/90 rounded-[2rem] p-7 sm:p-10 shadow-soft">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-neutral-100">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold mb-2">
+              How Hema Works • 7-Step Workflow
+            </span>
+            <h3 class="text-2xl font-extrabold text-[#111111]">
+              From Discovery to Deployed Improvement
+            </h3>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-500 max-w-md">
+            “Every project is an experiment, every challenge is a lesson, and every solution is a step toward innovation.”
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80">
+            <span class="text-xs font-bold text-neutral-400">01 — DISCOVER</span>
+            <p class="mt-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">Understand the problem, explore requirements, and identify the purpose behind the solution.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80">
+            <span class="text-xs font-bold text-neutral-400">02 — RESEARCH</span>
+            <p class="mt-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">Explore documentation, technologies, AI tools, and available resources to find the right approach.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80">
+            <span class="text-xs font-bold text-neutral-400">03 — DESIGN</span>
+            <p class="mt-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">Plan architecture, structure, workflow, and user experience before implementation.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80">
+            <span class="text-xs font-bold text-neutral-400">04 — BUILD</span>
+            <p class="mt-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">Transform ideas into practical solutions using Python, AI frameworks, cloud services, and modern tools.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80">
+            <span class="text-xs font-bold text-neutral-400">05 — EXPERIMENT</span>
+            <p class="mt-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">Test different approaches, explore AI-assisted development, and continuously improve implementation.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80">
+            <span class="text-xs font-bold text-neutral-400">06 — DEBUG &amp; OPTIMIZE</span>
+            <p class="mt-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">Identify errors, troubleshoot issues, improve performance, and refine the solution.</p>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-2 p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-neutral-400">07 — DEPLOY &amp; IMPROVE</span>
+              <p class="mt-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">Deploy working solutions, document the process, and refine them through continuous learning.</p>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-neutral-200 text-[11px] font-medium text-neutral-700">Curious &amp; Self-Motivated</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-neutral-200 text-[11px] font-medium text-neutral-700">AI-Assisted Developer</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-neutral-200 text-[11px] font-medium text-neutral-700">Collaborative</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BEYOND WORK, ACHIEVEMENTS & VISION -->
+    <section id="beyond-work" class="scroll-mt-24 space-y-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
+          Beyond Work &amp; Achievements
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-neutral-500">
+          My story, milestones, leadership outside the IDE, and the vision driving my journey.
+        </p>
+      </div>
+
+      <!-- About Me & My Journey Card -->
+      <div class="bg-white border border-neutral-200/90 rounded-[2rem] p-7 sm:p-10 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
+              01 &amp; 02 — About Me &amp; My Journey
+            </span>
+            <h3 class="text-2xl font-bold text-[#111111] leading-snug">
+              Driven by curiosity, creativity, and building meaningful solutions.
+            </h3>
+            <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">
+              I am <strong class="font-semibold text-[#111111]">Hema Pradhisha B.</strong>, a passionate final-year Computer Science Engineering student (2027 Batch) with a strong interest in Artificial Intelligence, Generative AI, Cloud Computing, and emerging technologies. Beyond coding, I have hands-on experience in technical content writing, business operations, event coordination, leadership, and communication.
+            </p>
+            <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">
+              My journey is a continuous process of learning, experimenting, failing, improving, and building—currently focused on strengthening my expertise in AI, Generative AI, Cloud Computing, and DevOps while preparing for roles where I can contribute, learn, and grow.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#FAFAFA] border border-neutral-200/80 rounded-[1.5rem] p-6">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Core Focus Areas</h4>
+            <ul class="space-y-2 text-xs sm:text-sm font-medium text-[#111111]">
+              <li class="px-3.5 py-2 rounded-xl bg-white border border-neutral-200/80">• Artificial Intelligence &amp; Machine Learning</li>
+              <li class="px-3.5 py-2 rounded-xl bg-white border border-neutral-200/80">• Generative AI, LLMs, RAG &amp; AI Agents</li>
+              <li class="px-3.5 py-2 rounded-xl bg-white border border-neutral-200/80">• Cloud Computing &amp; AWS</li>
+              <li class="px-3.5 py-2 rounded-xl bg-white border border-neutral-200/80">• Python Development</li>
+              <li class="px-3.5 py-2 rounded-xl bg-white border border-neutral-200/80">• Cybersecurity &amp; Network Fundamentals</li>
+              <li class="px-3.5 py-2 rounded-xl bg-white border border-neutral-200/80">• AI-Assisted Application Development</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements & Recognition Grid -->
+      <div class="bg-white border border-neutral-200/90 rounded-[2rem] p-7 sm:p-10 shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-[#111111]">Achievements &amp; Recognition</h3>
+            <p class="text-xs sm:text-sm text-neutral-500 mt-0.5">Research, technical events, leadership, and collegiate athletics.</p>
+          </div>
+          <span class="px-3.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold self-start sm:self-auto">Milestones</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-start gap-3.5">
+            <span class="text-xl">📄</span>
+            <p class="text-sm font-semibold text-[#111111] leading-snug">Published research work on Forensic Data Analytics for Anomaly Detection.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-start gap-3.5">
+            <span class="text-xl">🏆</span>
+            <p class="text-sm font-semibold text-[#111111] leading-snug">Won an HCL Tech Technical Workshop Q&amp;A prize.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-start gap-3.5">
+            <span class="text-xl">🎙️</span>
+            <p class="text-sm font-semibold text-[#111111] leading-snug">Coordinated 15+ technical webinars and events.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-start gap-3.5">
+            <span class="text-xl">🤝</span>
+            <p class="text-sm font-semibold text-[#111111] leading-snug">Developed experience in leadership, communication, and team coordination.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-start gap-3.5">
+            <span class="text-xl">🏀</span>
+            <p class="text-sm font-semibold text-[#111111] leading-snug">Basketball Winner.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 flex items-start gap-3.5">
+            <span class="text-xl">🥈</span>
+            <p class="text-sm font-semibold text-[#111111] leading-snug">Kabaddi Runner-Up.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- What Drives Me, Vision & Personal Quote -->
+      <div id="vision" class="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-neutral-200/90 rounded-[2rem] p-7 sm:p-8 shadow-soft flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold mb-4">
+              What Drives Me &amp; My Vision
+            </span>
+            <h3 class="text-xl font-bold text-[#111111]">
+              Combining AI, Cloud Computing &amp; Innovation
+            </h3>
+            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+              I am driven by curiosity, continuous learning, and the excitement of building scalable, intelligent, and impactful solutions. Every obstacle is an opportunity to learn something new—and I aspire to work in an environment where curiosity is encouraged, ideas are valued, and continuous learning is part of the journey.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#F5F5F7] border border-neutral-200/90 rounded-[2rem] p-7 sm:p-8 shadow-soft flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-neutral-700 border border-neutral-200/80 text-xs font-semibold mb-4">
+              Personal Quote
+            </span>
+            <blockquote class="text-base sm:text-lg font-semibold text-[#111111] leading-relaxed">
+              “Success wasn't my first step. I've failed countless times, yet my hope never faded and my confidence never surrendered. I keep learning, rising, and moving forward — because my story is still being written.”
+            </blockquote>
+          </div>
+          <p class="mt-5 text-xs font-bold uppercase tracking-wider text-neutral-500">
+            — Hema Pradhisha B.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. INFINITE MARQUEE TICKER -->
+    <div class="relative overflow-hidden py-3 border-y border-neutral-200/80 bg-white/60 rounded-2xl" aria-hidden="true">
+    <!-- DARK CONTACT FOOTER MATCHING REFERENCE LAYOUT -->
+    <footer id="contact" class="scroll-mt-24 pt-6 pb-10">
+      <div class="bg-[#08090C] text-white rounded-[2.25rem] sm:rounded-[3rem] px-6 pt-14 pb-12 sm:px-14 sm:pt-16 sm:pb-14 text-center relative overflow-visible shadow-2xl border border-white/[0.06]">
+
+        <!-- Subtle Top Ambient Glow -->
+        <div class="absolute inset-0 rounded-[2.25rem] sm:rounded-[3rem] bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_65%)] pointer-events-none"></div>
+
+        <!-- Centered Main Footer Content -->
+        <div class="relative z-10 max-w-3xl mx-auto">
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+            Good ideas. Bad ideas. All welcome.
+          </h2>
+
+          <p class="mt-3.5 text-sm sm:text-base text-neutral-400 max-w-xl mx-auto leading-relaxed">
+            Send them all. We’ll shape it together.
+          </p>
+
+          <!-- Primary White Pill Button & Dark Outlined Copy Email Pill -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button onclick="openContactModal()" class="px-7 py-3.5 rounded-full bg-white text-[#111111] text-sm font-semibold hover:bg-neutral-200 pill-transition flex items-center gap-2 shadow-sm">
+              <span>Let’s Connect</span>
+            </button>
+
+            <button onclick="copyText('hpradhisha@gmail.com', 'Email (hpradhisha@gmail.com) copied to clipboard')" class="px-6 py-3.5 rounded-full bg-white/[0.03] hover:bg-white/[0.09] border border-white/15 text-white text-sm font-medium pill-transition flex items-center gap-2">
+              <svg class="w-4 h-4 text-neutral-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <!-- Circular Social & Coding Profile Icon Row -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <!-- Email -->
+            <a href="mailto:hpradhisha@gmail.com" title="Email: hpradhisha@gmail.com" aria-label="Email" class="w-10 h-10 rounded-full bg-transparent hover:bg-white hover:text-[#111111] border border-white/25 text-white hover:scale-110 pill-transition flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/hemapradhisha" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-transparent hover:bg-white hover:text-[#111111] border border-white/25 text-white hover:scale-110 pill-transition flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/HemaPradhishaBalasubramanian" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub" class="w-10 h-10 rounded-full bg-transparent hover:bg-white hover:text-[#111111] border border-white/25 text-white hover:scale-110 pill-transition flex items-center justify-center">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+
+            <!-- Behance -->
+            <a href="https://www.behance.net/hemaprbalasub" target="_blank" rel="noopener noreferrer" title="Behance" aria-label="Behance" class="w-10 h-10 rounded-full bg-transparent hover:bg-white hover:text-[#111111] border border-white/25 text-white hover:scale-110 pill-transition flex items-center justify-center font-extrabold text-xs">
+              Bē
+            </a>
+
+            <!-- LeetCode -->
+            <a href="https://leetcode.com/u/sipRCLl097" target="_blank" rel="noopener noreferrer" title="LeetCode" aria-label="LeetCode" class="w-10 h-10 rounded-full bg-transparent hover:bg-white hover:text-[#111111] border border-white/25 text-white hover:scale-110 pill-transition flex items-center justify-center font-extrabold text-xs">
+              LC
+            </a>
+
+            <!-- CodeChef -->
+            <a href="https://www.codechef.com/users/hema_pradhi12" target="_blank" rel="noopener noreferrer" title="CodeChef" aria-label="CodeChef" class="w-10 h-10 rounded-full bg-transparent hover:bg-white hover:text-[#111111] border border-white/25 text-white hover:scale-110 pill-transition flex items-center justify-center font-extrabold text-xs">
+              CC
+            </a>
+
+            <!-- HackerRank -->
+            <a href="https://www.hackerrank.com/profile/hemapradhi12" target="_blank" rel="noopener noreferrer" title="HackerRank" aria-label="HackerRank" class="w-10 h-10 rounded-full bg-transparent hover:bg-white hover:text-[#111111] border border-white/25 text-white hover:scale-110 pill-transition flex items-center justify-center font-extrabold text-xs">
+              HR
+            </a>
+
+            <!-- Portfolio -->
+            <a href="https://hemapradhisha.netlify.app" target="_blank" rel="noopener noreferrer" title="Portfolio Website" aria-label="Portfolio Website" class="w-10 h-10 rounded-full bg-transparent hover:bg-white hover:text-[#111111] border border-white/25 text-white hover:scale-110 pill-transition flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            </a>
+          </div>
+
+          <!-- Pure Crisp White Calligraphic Signature (No Background) Centered -->
+          <div class="mt-10 flex flex-col items-center justify-center select-none">
+            <svg class="w-full max-w-[390px] h-auto" viewBox="0 0 560 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hema Pradhisha B Signature">
+              <!-- Pure White Calligraphic Signature Text -->
+              <text x="275" y="84" text-anchor="middle" fill="#FFFFFF" style="font-family: 'Alex Brush', 'Caveat', cursive; font-size: 68px; letter-spacing: 0.015em;">
+                Hema Pradhisha B
+              </text>
+
+              <!-- Crisp White Tapered Flourish Underline -->
+              <path d="M105 103C185 98 355 98 448 103" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M205 111C255 109 305 109 352 111" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Clean Bottom Tagline & Copyright Row -->
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs text-neutral-400">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+              <span>Made with curiosity, care &amp; coffee.</span>
+            </span>
+            <span>© 2026 Hema Pradhisha B. All rights reserved.</span>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- PROJECT CASE STUDY MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="bg-white border border-neutral-200 rounded-[2rem] max-w-xl w-full p-7 sm:p-9 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-[roleFade_0.25s_ease-out]">
+      <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-700 pill-transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <span id="pm-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#111111] text-white text-xs font-semibold mb-3">
+        Category
+      </span>
+      <h3 id="pm-title" class="text-2xl font-extrabold text-[#111111] pr-8">
+        Project Title
+      </h3>
+      <p id="pm-summary" class="mt-4 text-sm sm:text-base text-neutral-600 leading-relaxed">
+        Detailed description.
+      </p>
+
+      <div class="mt-6 bg-[#FAFAFA] border border-neutral-200/80 rounded-2xl p-5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Key Features &amp; Exploration Areas</h4>
+        <ul id="pm-highlights" class="space-y-2 text-sm text-neutral-700"></ul>
+      </div>
+
+      <div class="mt-6">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2.5">Technologies</h4>
+        <div id="pm-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-end gap-3">
+        <a id="pm-github" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-sm font-semibold text-[#111111] pill-transition inline-flex items-center gap-2">
+          <svg id="pm-link-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span id="pm-link-label">View on GitHub</span>
+        </a>
+        <button onclick="closeProjectModal(); openContactModal();" class="px-6 py-2.5 rounded-full bg-[#111111] hover:bg-neutral-800 text-sm font-semibold text-white pill-transition">
+          Discuss Project
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL (NO PHONE NUMBERS) -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="bg-white border border-neutral-200 rounded-[2rem] max-w-lg w-full p-7 sm:p-9 shadow-2xl relative animate-[roleFade_0.25s_ease-out]">
+      <button onclick="closeContactModal()" aria-label="Close contact modal" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-700 pill-transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold mb-3">
+        Open to All Locations • Remote &amp; Hybrid
+      </span>
+      <h3 id="cm-title" class="text-2xl font-extrabold text-[#111111]">
+        Let's Connect
+      </h3>
+      <p class="mt-2 text-sm text-neutral-600 leading-relaxed">
+        I am open to opportunities, collaborations, internships, and professional connections in AI, Generative AI, Cloud Computing, Python Development, and emerging technologies.
+      </p>
+
+      <div class="mt-6 space-y-3">
+        <!-- Email Box -->
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/90">
+          <div>
+            <p class="text-xs font-medium text-neutral-400">Email Address</p>
+            <p class="text-sm sm:text-base font-bold text-[#111111] mt-0.5">hpradhisha@gmail.com</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="mailto:hpradhisha@gmail.com" class="px-3.5 py-2 rounded-full bg-white border border-neutral-200 text-xs font-semibold text-[#111111] hover:bg-neutral-100 pill-transition">
+              Mail
+            </a>
+            <button onclick="copyText('hpradhisha@gmail.com', 'Email copied to clipboard')" class="px-3.5 py-2 rounded-full bg-[#111111] text-white text-xs font-semibold hover:bg-neutral-800 pill-transition">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Profile Links -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="https://linkedin.com/in/hemapradhisha" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#FAFAFA] hover:bg-neutral-100 border border-neutral-200/90 text-xs font-semibold text-[#111111] flex items-center justify-between pill-transition">
+            <span>LinkedIn</span>
+            <span>↗</span>
+          </a>
+          <a href="https://github.com/HemaPradhishaBalasubramanian" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#FAFAFA] hover:bg-neutral-100 border border-neutral-200/90 text-xs font-semibold text-[#111111] flex items-center justify-between pill-transition">
+            <span>GitHub</span>
+            <span>↗</span>
+          </a>
+          <a href="https://hemapradhisha.netlify.app" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#FAFAFA] hover:bg-neutral-100 border border-neutral-200/90 text-xs font-semibold text-[#111111] flex items-center justify-between pill-transition">
+            <span>Portfolio Site</span>
+            <span>↗</span>
+          </a>
+          <a href="https://leetcode.com/u/sipRCLl097" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#FAFAFA] hover:bg-neutral-100 border border-neutral-200/90 text-xs font-semibold text-[#111111] flex items-center justify-between pill-transition">
+            <span>LeetCode</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Note Generator -->
+      <form onsubmit="handleQuickInquiry(event)" class="mt-6 pt-5 border-t border-neutral-100 space-y-3">
+        <label for="recruiter-msg" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400">
+          Prepare Quick Email Note
+        </label>
+        <input id="recruiter-name" type="text" required placeholder="Your Name / Organization" class="w-full px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-neutral-200 text-sm focus:outline-none focus:border-[#111111]" />
+        <textarea id="recruiter-msg" rows="2" required placeholder="Share role or collaboration details (Remote / Hybrid / On-site)..." class="w-full px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-neutral-200 text-sm focus:outline-none focus:border-[#111111]"></textarea>
+        <button type="submit" class="w-full py-3 rounded-full bg-[#111111] text-white text-sm font-semibold hover:bg-neutral-800 pill-transition">
+          Copy Message &amp; Email Address
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESUME SNAPSHOT MODAL -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+    <div class="bg-white border border-neutral-200 rounded-[2rem] max-w-2xl w-full p-7 sm:p-9 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-[roleFade_0.25s_ease-out]">
+      <button onclick="closeResumeModal()" aria-label="Close resume summary" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-700 pill-transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="pr-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold mb-2">
+          2027 Batch Fresher Profile
+        </span>
+        <h3 id="rm-title" class="text-2xl font-extrabold text-[#111111]">
+          Hema Pradhisha B.
+        </h3>
+        <p class="text-sm text-neutral-500 mt-1">
+          Final-Year B.E. CSE (2023–2027, CGPA 8.0) • Thoothukudi, Tamil Nadu • Open to All Locations (Remote &amp; Hybrid)
+        </p>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm text-neutral-700">
+        <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80">
+          <h4 class="font-bold text-[#111111] mb-1">Education</h4>
+          <p>• <strong class="text-[#111111]">B.E. Computer Science and Engineering</strong> — Vel Tech High Tech Engineering College (2023 – 2027, CGPA: 8.0 / 10.0)</p>
+          <p class="mt-1">• <strong class="text-[#111111]">Class XII</strong> — Geetha Matric Higher Secondary School (2022 – 2023, 86.6%)</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80">
+          <h4 class="font-bold text-[#111111] mb-1.5">Highlighted Roles (12 Total)</h4>
+          <ul class="list-disc list-inside space-y-1 text-neutral-600">
+            <li><strong class="text-neutral-800">AI/ML Intern</strong> — DSCYBER (Dec 2026 – Present | Remote)</li>
+            <li><strong class="text-neutral-800">Frontend Developer Intern</strong> — NexGenAds Technologies Pvt. Ltd. (Nov – Dec 2026)</li>
+            <li><strong class="text-neutral-800">Chief Operating Officer (COO)</strong> — KM UniTech (Jun – Nov 2026)</li>
+            <li><strong class="text-neutral-800">Business Development Officer</strong> — KM UniTech (Oct 2025 – Sep 2026)</li>
+            <li><strong class="text-neutral-800">Cloud Technical Content Writing Intern</strong> — KM UniTech / Hyper Hub (Aug – Dec 2025)</li>
+            <li><strong class="text-neutral-800">Cloud Computing, Web, App, Design &amp; Python Internships</strong> — Postulate Info Tech, Heal Bharat, StaxTech, DAKH Edu Solutions, Codec Technology, TechnoHacks EduTech</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-neutral-200/80">
+          <h4 class="font-bold text-[#111111] mb-1.5">Core Projects (6)</h4>
+          <ul class="list-disc list-inside space-y-1 text-neutral-600">
+            <li>Network Troubleshooting Assistant Using LLM (Python, FastAPI, React, LangChain, FAISS, Ollama, Docker)</li>
+            <li>Forensic Data Analytics for Anomaly Detection in Evolving Networks Using Wireshark (Published Research)</li>
+            <li>AWS CloudBox (AWS S3, CloudWatch, SNS, React, FastAPI, Python)</li>
+            <li>AWS EC2 Cloud Portfolio Deployment (AWS EC2, Ubuntu, Docker, Nginx, React.js, Vite, SSH)</li>
+            <li>Eye Blink Controlled Video Player (Python, OpenCV, MediaPipe — Accessibility Computer Vision)</li>
+            <li>CLAUSAURUS: RAG-Based Legal Chatbot</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <button onclick="copyText('Hema Pradhisha B. | B.E. CSE (2027, CGPA 8.0) | AI, GenAI, RAG, Computer Vision, AWS Cloud, Python | Email: hpradhisha@gmail.com | LinkedIn: linkedin.com/in/hemapradhisha | GitHub: github.com/HemaPradhishaBalasubramanian | Open to All Locations (Remote & Hybrid)', 'Profile summary copied')" class="px-5 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-xs sm:text-sm font-semibold text-[#111111] pill-transition">
+          Copy Summary
+        </button>
+        <button onclick="closeResumeModal(); openContactModal();" class="px-6 py-2.5 rounded-full bg-[#111111] hover:bg-neutral-800 text-xs sm:text-sm font-semibold text-white pill-transition">
+          Connect
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK JUMP MODAL -->
+  <div id="quickjump-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="qj-title">
+    <div class="bg-white border border-neutral-200 rounded-[2rem] max-w-md w-full p-6 sm:p-7 shadow-2xl relative animate-[roleFade_0.2s_ease-out]">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="qj-title" class="text-base font-extrabold text-[#111111]">Quick Jump</h3>
+        <button onclick="closeQuickJumpModal()" aria-label="Close quick jump" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-700 text-sm">✕</button>
+      </div>
+      <div class="space-y-2 text-sm">
+        <a href="#experience" onclick="closeQuickJumpModal()" class="block p-3 rounded-xl bg-[#FAFAFA] hover:bg-neutral-100 font-medium text-[#111111]">01. Career Experience (12 Roles)</a>
+        <a href="#education" onclick="closeQuickJumpModal()" class="block p-3 rounded-xl bg-[#FAFAFA] hover:bg-neutral-100 font-medium text-[#111111]">02. Academic Journey &amp; 7 Certifications</a>
+        <a href="#skills" onclick="closeQuickJumpModal()" class="block p-3 rounded-xl bg-[#FAFAFA] hover:bg-neutral-100 font-medium text-[#111111]">03. Tools &amp; Capabilities + AI Stack</a>
+        <a href="#projects" onclick="closeQuickJumpModal()" class="block p-3 rounded-xl bg-[#FAFAFA] hover:bg-neutral-100 font-medium text-[#111111]">04. Recent Projects (6 Featured Projects)</a>
+        <a href="#beyond-work" onclick="closeQuickJumpModal()" class="block p-3 rounded-xl bg-[#FAFAFA] hover:bg-neutral-100 font-medium text-[#111111]">05. Achievements, Vision &amp; Personal Quote</a>
+        <a href="#contact" onclick="closeQuickJumpModal()" class="block p-3 rounded-xl bg-[#111111] text-white font-semibold">06. Let's Connect (hpradhisha@gmail.com)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // 1. Hero Role Switcher
+    const roles = [
+      { title: 'AI & Cloud Enthusiast', icon: '☁️' },
+      { title: 'Aspiring AI/ML Engineer', icon: '🤖' },
+      { title: 'Cloud Developer', icon: '⚡' },
+      { title: 'GenAI & RAG Builder', icon: '🧠' }
+    ];
+    let currentRoleIdx = 0;
+
+    function cycleRole(direction) {
+      currentRoleIdx = (currentRoleIdx + direction + roles.length) % roles.length;
+      const roleTextEl = document.getElementById('role-text');
+      const roleIconEl = document.getElementById('role-icon');
+
+      roleTextEl.classList.remove('role-animate');
+      void roleTextEl.offsetWidth;
+      roleTextEl.textContent = roles[currentRoleIdx].title;
+      roleIconEl.textContent = roles[currentRoleIdx].icon;
+      roleTextEl.classList.add('role-animate');
+    }
+
+    // 2. Cursor-Tracking Cartoon Eyes
+    const eyeSockets = document.querySelectorAll('.eye-socket');
+    function moveEyes(clientX, clientY) {
+      eyeSockets.forEach(socket => {
+        const pupil = socket.querySelector('.pupil');
+        const rect = socket.getBoundingClientRect();
+        const eyeCenterX = rect.left + rect.width / 2;
+        const eyeCenterY = rect.top + rect.height / 2;
+
+        const angle = Math.atan2(clientY - eyeCenterY, clientX - eyeCenterX);
+        const maxDistX = rect.width * 0.22;
+        const maxDistY = rect.height * 0.18;
+
+        const moveX = Math.cos(angle) * maxDistX;
+        const moveY = Math.sin(angle) * maxDistY;
+
+        pupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+    }
+
+    window.addEventListener('mousemove', (e) => moveEyes(e.clientX, e.clientY));
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 0) {
+        moveEyes(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    // 3. Experience Category Filter
+    function filterExperience(category) {
+      const tabs = document.querySelectorAll('.exp-tab');
+      tabs.forEach(tab => {
+        if (tab.dataset.filter === category) {
+          tab.className = 'exp-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#111111] text-white pill-transition';
+        } else {
+          tab.className = 'exp-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 pill-transition';
+        }
+      });
+
+      const cards = document.querySelectorAll('.exp-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 4. Skills Domain Filter
+    function filterSkills(domain) {
+      const tabs = document.querySelectorAll('.skill-tab');
+      tabs.forEach(tab => {
+        if (tab.dataset.skillTab === domain) {
+          tab.className = 'skill-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-[#111111] text-white pill-transition';
+        } else {
+          tab.className = 'skill-tab px-4 py-1.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600 hover:text-[#111111] pill-transition';
+        }
+      });
+
+      const groups = document.querySelectorAll('.skill-card');
+      groups.forEach(group => {
+        if (domain === 'all' || group.dataset.skillGroup === domain) {
+          group.style.display = 'block';
+        } else {
+          group.style.display = 'none';
+        }
+      });
+    }
+
+    // 5. Project Case Studies Data & Modal
+    const projectsData = [
+      {
+        badge: 'Project 01 • AI • Generative AI • RAG • Networking',
+        title: 'Network Troubleshooting Assistant Using LLM',
+        summary: 'An AI-powered network troubleshooting assistant that helps users understand network issues and explore troubleshooting solutions using a knowledge base and a local LLM.',
+        highlights: [
+          'Helps users understand network issues and explore troubleshooting solutions',
+          'Knowledge-base-driven retrieval paired with a local LLM',
+          'Containerized with Docker and built with Python, FastAPI, React, LangChain, FAISS, Ollama, and Sentence Transformers'
+        ],
+        tags: ['Python', 'FastAPI', 'React', 'LangChain', 'FAISS', 'Ollama', 'Sentence Transformers', 'Docker'],
+        github: 'https://github.com/HemaPradhishaBalasubramanian/Network-Troubleshooting-Assistant-Using-LLM-',
+        linkLabel: 'GitHub: Network Troubleshooting Assistant'
+      },
+      {
+        badge: 'Project 02 • Cybersecurity • Machine Learning • Network Forensics',
+        title: 'Forensic Data Analytics for Anomaly Detection in Evolving Networks Using Wireshark',
+        summary: 'A machine learning-based network anomaly detection project using network traffic analysis and autoencoder techniques to identify suspicious patterns in evolving network environments. Research Publication: Forensic Data Analytics for Anomaly Detection.',
+        highlights: [
+          'Network traffic analysis and autoencoder-based anomaly detection',
+          'Identifies suspicious patterns in evolving network environments',
+          'Research Publication: Forensic Data Analytics for Anomaly Detection'
+        ],
+        tags: ['Python', 'TensorFlow', 'Scikit-learn', 'Wireshark', 'Nmap', 'CICIDS2017', 'Autoencoder', 'Docker'],
+        github: 'https://github.com/HemaPradhishaBalasubramanian/Forensic-Data-Analytics-for-Anomaly-Detection-in-Evolving-Networks-Using-Wireshark',
+        linkLabel: 'GitHub: Forensic Data Analytics'
+      },
+      {
+        badge: 'Project 03 • Cloud Computing • AWS • Monitoring',
+        title: 'AWS CloudBox',
+        summary: 'A cloud-based file management application using AWS S3 for storage, CloudWatch for monitoring, and SNS for alerts.',
+        highlights: [
+          'AWS S3 for cloud-based file storage and management',
+          'AWS CloudWatch for application and operational monitoring',
+          'AWS SNS for automated alerts integrated with React, FastAPI, and Python'
+        ],
+        tags: ['AWS S3', 'AWS CloudWatch', 'AWS SNS', 'React', 'FastAPI', 'Python'],
+        github: 'https://github.com/HemaPradhishaBalasubramanian/Cloud_portfolio',
+        linkLabel: 'GitHub: AWS CloudBox'
+      },
+      {
+        badge: 'Project 04 • Cloud Computing • DevOps • Docker',
+        title: 'AWS EC2 Cloud Portfolio Deployment',
+        summary: 'Deployed my React/Vite portfolio on an Ubuntu-based AWS EC2 instance. Containerized the application using Docker and configured Nginx to serve the production application.',
+        highlights: [
+          'Deployed React/Vite portfolio on an Ubuntu-based AWS EC2 instance',
+          'Containerized the application using Docker and configured Nginx for production serving',
+          'Worked with AWS EC2, Ubuntu, Docker, Nginx, React.js, Vite, Git, GitHub, and SSH'
+        ],
+        tags: ['AWS EC2', 'Ubuntu', 'Docker', 'Nginx', 'React.js', 'Vite', 'Git', 'GitHub', 'SSH'],
+        github: 'https://www.linkedin.com/in/hemapradhisha/details/projects/edit/forms/1362784429/',
+        linkLabel: 'LinkedIn Project: AWS EC2 Cloud Portfolio Deployment'
+      },
+      {
+        badge: 'Project 05 • Artificial Intelligence • Computer Vision • Accessibility',
+        title: 'Eye Blink Controlled Video Player',
+        summary: 'Developed a real-time, hands-free video player using eye-blink detection and facial landmark tracking. Supports play, pause, and skip controls, designed for users with and without glasses.',
+        highlights: [
+          'Real-time, hands-free video playback using eye-blink detection and facial landmark tracking',
+          'Supports play, pause, and skip controls',
+          'Designed for users with and without glasses using Python, OpenCV, and MediaPipe'
+        ],
+        tags: ['Python', 'OpenCV', 'MediaPipe'],
+        github: 'https://github.com/HemaPradhishaBalasubramanian/Eyecontroller',
+        linkLabel: 'GitHub: Eyecontroller'
+      },
+      {
+        badge: 'Project 06 • Generative AI • Legal Technology • RAG',
+        title: 'CLAUSAURUS: RAG-Based Legal Chatbot',
+        summary: 'An AI-based legal information chatbot concept designed to explore how Retrieval-Augmented Generation can be used to retrieve and explain legal information from a knowledge base.',
+        highlights: [
+          'Legal document retrieval and structured explanation',
+          'RAG architecture and knowledge-base integration',
+          'LLM-based responses powered by semantic search'
+        ],
+        tags: ['Generative AI', 'RAG', 'LLM', 'Semantic Search', 'Knowledge Base'],
+        github: 'https://github.com/HemaPradhishaBalasubramanian',
+        linkLabel: 'Explore on GitHub'
+      }
+    ];
+
+    function openProjectModal(index) {
+      const p = projectsData[index];
+      document.getElementById('pm-badge').textContent = p.badge;
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-summary').textContent = p.summary;
+      document.getElementById('pm-github').href = p.github;
+      document.getElementById('pm-link-label').textContent = p.linkLabel || 'View on GitHub';
+
+      const highlightsEl = document.getElementById('pm-highlights');
+      highlightsEl.innerHTML = p.highlights.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#111111] mt-2 shrink-0"></span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      const tagsEl = document.getElementById('pm-tags');
+      tagsEl.innerHTML = p.tags.map(tag => `
+        <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-800 text-xs font-medium">${tag}</span>
+      `).join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openQuickJumpModal() {
+      const modal = document.getElementById('quickjump-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickJumpModal() {
+      const modal = document.getElementById('quickjump-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleQuickInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('recruiter-name').value.trim();
+      const msg = document.getElementById('recruiter-msg').value.trim();
+      const formatted = `To: hpradhisha@gmail.com | From: ${name} — ${msg}`;
+      copyText(formatted, 'Note & email copied! Ready to paste in your mail client.');
+      e.target.reset();
+    }
+
+    // 6. Clipboard Copy Utility using document.execCommand('copy')
+    let toastTimeout;
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied to clipboard');
+      } catch (err) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3000);
+    }
+
+    // Backdrop & Escape key modal dismissal
+    ['project-modal', 'contact-modal', 'resume-modal', 'quickjump-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', (e) => {
+        if (e.target === el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeContactModal();
+        closeResumeModal();
+        closeQuickJumpModal();
+      }
+    });
+  </script>
+</body>
+</html>
